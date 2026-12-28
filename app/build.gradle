@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.sungailulut.riverstrike'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.sungailulut.riverstrike'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        release {
+            storeFile file('../signing/riverstrike.p12')
+            storeType 'pkcs12'
+            storePassword 'riverstrike'
+            keyAlias 'riverstrike'
+            keyPassword 'riverstrike'
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release; minifyEnabled false } }
+    lint { checkReleaseBuilds false }
+}
