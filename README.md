@@ -1,15 +1,29 @@
 # River Strike 1.0.0 (Sungai Lulut Project team)
 
-## Cara build APK
-1. Buat repository **Private** di GitHub.
-2. Dari HP: unggah file zip ini apa adanya (Add file > Upload files), lalu buat file baru bernama
-   `.github/workflows/build.yml` (Add file > Create new file) dan tempel isi build.yml.
-   Dari komputer: cukup unggah seluruh isi folder, termasuk folder tersembunyi `.github`.
-3. Buka tab **Actions** > **Build APK**. Build jalan otomatis (atau tekan Run workflow).
-4. Setelah centang hijau, unduh artifact **RiverStrike-APK**, ekstrak, lalu pasang APK-nya.
+# RiverStrike
 
-## Penting
-- `signing/riverstrike.p12` adalah kunci aplikasimu. Simpan cadangannya dan jangan dibagikan.
-  Update hanya bisa menimpa versi lama kalau ditandatangani dengan kunci yang sama.
-- Versi baru: naikkan `versionCode` dan `versionName` di `app/build.gradle`.
-- Game ada di `app/src/main/assets/index.html`.
+**RiverStrike** adalah game 3D berbasis web (HTML5) bertema jalur terbang menyusuri sungai yang dikemas menjadi aplikasi Android (APK) secara offline menggunakan Android WebView.
+
+## Pengembang
+* **Dikembangkan oleh:** Sungai Lulut Project team (`com.sungailulut.riverstrike`)
+
+## Teknologi & Engine yang Digunakan
+* **3D Game Engine:** [Three.js](https://threejs.org/)
+* **Grafis & Rendering:** WebGL & HTML5 Canvas
+* **Audio:** Web Audio / HTML5 Audio
+* **Bahasa Pemrograman:** JavaScript (ES6+), HTML5, CSS3, dan Java (Android)
+* **Platform Wrapper:** Android WebView (`com.sungailulut.riverstrike`)
+* **Build System:** Gradle & GitHub Actions (`.github/workflows/build.yml`)
+
+## Struktur Proyek
+* `app/src/main/assets/index.html` — Kode utama game RiverStrike (Three.js, logika jalur terbang/lintasan sungai, grafis, dan audio dalam satu file).
+* `app/src/main/java/com/sungailulut/riverstrike/MainActivity.java` — Activity utama Android untuk menjalankan WebView secara layar penuh.
+* `app/src/main/res/` — Ikon aplikasi (`ic_launcher`, `ic_depan`) dan tema tampilan.
+* `signing/riverstrike.p12` — Keystore untuk tanda tangan (signing) APK rilis.
+* `.github/workflows/build.yml` — Workflow otomatis untuk mem-build proyek menjadi APK di GitHub Actions.
+
+## Cara Build APK (GitHub Actions)
+1. Unggah (push) seluruh proyek ini ke repository GitHub.
+2. Buka tab **Actions** pada halaman repository.
+3. Tunggu workflow build selesai hingga berstatus centang hijau.
+4. Klik proses yang selesai tersebut, lalu unduh file APK pada bagian **Artifacts**.
